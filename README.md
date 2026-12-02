@@ -4,6 +4,6 @@
 - HomeWork_3 — HttpListener. Практика 2 (Статические файлы, передача типов файлов)
 - HomeWork_4 — HttpListener. Практика 3–4 (Передача параметров из query в метод endpoint, обработка ошибок)
 - HomeWork_5 — HttpListener. Практика 3–4 (Отправка сообщения на почту)
-- HomeWork_6 — HttpListener. Практика 5 (Библиотека HtmlTemplater)
+- HomeWork_6 — HttpListener. Практика 5 (Библиотека HtmlTemplater) (внесены изменения!)
 - HomeWork_7 — HttpListener. Практика 6–7 (Библиотека ORM)
 - HomeWork_8 — HttpListener. Практика 8 (Работа с Cookie)
