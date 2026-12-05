@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Data;
 using System.Globalization;
@@ -151,10 +151,7 @@ namespace ConsoleApp
 
                 }
 
-
-                parts[i] = char.ToUpper(parts[i][0]) + parts[i].ToLower().Substring(1);
-
-                PropertyInfo prop = current.GetType().GetProperty(parts[i]);
+                PropertyInfo prop = current.GetType().GetProperty(parts[i].Trim(), BindingFlags.Public | BindingFlags.Instance | BindingFlags.IgnoreCase);
                 if (prop == null)
                 {
                     throw new Exception();
