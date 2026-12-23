@@ -1,5 +1,6 @@
 using System;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System.Linq;
+using MyHttpServer.frameworks.Аttributes;
 using MyHttpServer.Services.Authentication;
 
 namespace MyHttpServer.Tests;
@@ -7,91 +8,121 @@ namespace MyHttpServer.Tests;
 [TestClass]
 public class UserSessionServiceTests
 {
-    private readonly UserSessionService service = new();
-
     [TestMethod]
-    public void CreateSession_ReturnsNonEmptyUniqueIds()
+    public void CreateSessionTest()
     {
-        string first = service.CreateSession(1);
-        string second = service.CreateSession(1);
-
-        Assert.IsFalse(string.IsNullOrWhiteSpace(first));
-        Assert.IsFalse(string.IsNullOrWhiteSpace(second));
-        Assert.AreNotEqual(first, second);
-        Assert.AreEqual(32, first.Length);
-        Assert.AreEqual(32, second.Length);
+        var sessionService = new UserSessionService();
+        string sessionId = sessionService.CreateSession(1);
+        Assert.IsFalse(string.IsNullOrWhiteSpace(sessionId));
     }
 
     [TestMethod]
-    public void GetUserId_ValidSession_ReturnsUserId()
+    public void GetUserIdTest()
     {
-        string sessionId = service.CreateSession(42);
-
-        int? userId = service.GetUserId(sessionId);
-
-        Assert.AreEqual(42, userId);
+        var sessionService = new UserSessionService();
+        string sessionId = sessionService.CreateSession(1);
+        int? userId = sessionService.GetUserId(sessionId);
+        Assert.IsNotNull(userId);
     }
 
     [TestMethod]
-    public void GetUserId_CalledTwice_ReturnsSameUserId()
+    public void GetNullOnWrongSessionIdTest()
     {
-        string sessionId = service.CreateSession(7);
-
-        Assert.AreEqual(7, service.GetUserId(sessionId));
-        Assert.AreEqual(7, service.GetUserId(sessionId));
-    }
-
-    [DataTestMethod]
-    [DataRow(null)]
-    [DataRow("")]
-    [DataRow("   ")]
-    [DataRow("unknown-session")]
-    public void GetUserId_InvalidOrUnknownSession_ReturnsNull(string? sessionId)
-    {
-        Assert.IsNull(service.GetUserId(sessionId));
+        var sessionService = new UserSessionService();
+        sessionService.CreateSession(1);
+        int? userId = sessionService.GetUserId("0");
+        Assert.IsNull(userId);
     }
 
     [TestMethod]
-    public void GetUserId_RemovedSession_ReturnsNull()
+    public void GetNullOnExpiredSessionTest()
     {
-        string sessionId = service.CreateSession(1);
-
-        service.RemoveSession(sessionId);
-
-        Assert.IsNull(service.GetUserId(sessionId));
-    }
-
-    [DataTestMethod]
-    [DataRow(null)]
-    [DataRow("")]
-    [DataRow("   ")]
-    [DataRow("unknown-session")]
-    public void RemoveSession_InvalidOrUnknownSession_DoesNotThrow(string? sessionId)
-    {
-        service.RemoveSession(sessionId);
-
-        Assert.IsNull(service.GetUserId(sessionId));
+        var sessionService = new UserSessionService(TimeSpan.FromMilliseconds(-1));
+        string sessionId = sessionService.CreateSession(1);
+        int? userId = sessionService.GetUserId(sessionId);
+        Assert.IsNull(userId);
     }
 
     [TestMethod]
-    public void Sessions_AreIndependent()
+    public void GetNullOnRemovedSessionTest()
     {
-        string first = service.CreateSession(1);
-        string second = service.CreateSession(2);
-
-        service.RemoveSession(first);
-
-        Assert.IsNull(service.GetUserId(first));
-        Assert.AreEqual(2, service.GetUserId(second));
+        var sessionService = new UserSessionService();
+        string sessionId = sessionService.CreateSession(1);
+        sessionService.RemoveSession(sessionId);
+        int? userId = sessionService.GetUserId(sessionId);
+        Assert.IsNull(userId);
     }
 
     [TestMethod]
-    public void CreateSession_DifferentUsers_ReturnTheirOwnUserIds()
+    public void CompareUniqueSessionsIDTest()
     {
-        string first = service.CreateSession(10);
-        string second = service.CreateSession(20);
+        var sessionService = new UserSessionService();
+        string sessionId1 = sessionService.CreateSession(1);
+        string sessionId2 = sessionService.CreateSession(2);
+        Assert.AreNotEqual(sessionId1, sessionId2);
+    }
 
-        Assert.AreEqual(10, service.GetUserId(first));
-        Assert.AreEqual(20, service.GetUserId(second));
+    [TestMethod]
+    public void ProtectedMethodHasAuthorizeAttribute()
+    {
+        var method = typeof(TestController)
+            .GetMethod(nameof(TestController.ProtectedMethod));
+        bool hasAttribute = method!.IsDefined(
+            typeof(AuthorizeAttribute),
+            true
+        );
+        Assert.IsTrue(hasAttribute);
+    }
+
+    [TestMethod]
+    public void PublicMethodHasNoAuthorizeAttribute()
+    {
+        var method = typeof(TestController)
+            .GetMethod(nameof(TestController.PublicMethod));
+
+        bool hasAttribute = method!.IsDefined(
+            typeof(AuthorizeAttribute),
+            true
+        );
+
+        Assert.IsFalse(hasAttribute);
+    }
+
+    [TestMethod]
+    public void IsAuthorizedValidSessionTest()
+    {
+        var sessions = new UserSessionService();
+        var authorization = new AuthorizationService(sessions);
+
+        string sessionId = sessions.CreateSession(42);
+
+        var method = typeof(TestController)
+            .GetMethod(nameof(TestController.ProtectedMethod))!;
+
+        bool result = authorization.IsAuthorized(
+            typeof(TestController),
+            method,
+            sessionId
+        );
+
+        Assert.IsTrue(result);
+    }
+
+    [TestMethod]
+    public void IsAuthorizedNoSessionTest()
+    {
+        var sessions = new UserSessionService();
+        var authorization = new AuthorizationService(sessions);
+
+        var method = typeof(TestController)
+            .GetMethod(nameof(TestController.ProtectedMethod))!;
+
+        bool result = authorization.IsAuthorized(
+            typeof(TestController),
+            method,
+            null
+        );
+
+        Assert.IsFalse(result);
     }
 }

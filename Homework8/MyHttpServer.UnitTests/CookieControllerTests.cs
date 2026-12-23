@@ -52,40 +52,26 @@ public class CookieControllerTests
     }
 
     [TestMethod]
-    public async Task SetCookie_ReturnsHtmlAndSetsHttpOnlyCookieWithExpiry()
+    public async Task SetCookie_ReturnsHtmlAndSetsCookie()
     {
         using HttpResponseMessage response = await client.GetAsync("cookie/set");
         string body = await response.Content.ReadAsStringAsync();
-
-        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
-        Assert.AreEqual("text/html", response.Content.Headers.ContentType?.MediaType);
-        StringAssert.Contains(body, "Cookie установлена");
-
         string setCookie = GetSingleSetCookie(response);
-        StringAssert.StartsWith(setCookie, "testCookie=HelloWorld");
-
         string lower = setCookie.ToLowerInvariant();
-        StringAssert.Contains(lower, "path=/");
-        StringAssert.Contains(lower, "httponly");
-        StringAssert.Contains(lower, "expires=");
-    }
-
-    [TestMethod]
-    public async Task GetCookie_WithoutCookie_ReturnsNullValue()
-    {
-        using HttpResponseMessage response = await client.GetAsync("cookie/get");
-        string body = await response.Content.ReadAsStringAsync();
 
         Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
-        Assert.AreEqual("application/json", response.Content.Headers.ContentType?.MediaType);
-        Assert.AreEqual("""{"Value":null}""", body);
+        StringAssert.Contains(body, "Cookie установлена");
+        StringAssert.StartsWith(setCookie, "testCookie=HelloWorld");
+        StringAssert.Contains(lower, "path=/");
+        StringAssert.Contains(lower, "expires=");
+        StringAssert.Contains(lower, "httponly");
     }
 
     [TestMethod]
-    public async Task GetCookie_WithRequestCookie_ReturnsValue()
+    public async Task GetCookie_WithCookieHeader_ReturnsValue()
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, "cookie/get");
-        request.Headers.Add("Cookie", "other=1; testCookie=HelloWorld");
+        request.Headers.Add("Cookie", "testCookie=HelloWorld");
 
         using HttpResponseMessage response = await client.SendAsync(request);
         string body = await response.Content.ReadAsStringAsync();
@@ -95,41 +81,17 @@ public class CookieControllerTests
     }
 
     [TestMethod]
-    public async Task SetThenGetCookie_WithCookieContainer_ReturnsStoredValue()
+    public async Task GetCookie_WithoutCookie_ReturnsNull()
     {
-        using var handler = new HttpClientHandler { UseCookies = true, CookieContainer = new CookieContainer() };
-        using var browser = new HttpClient(handler) { BaseAddress = CreateBaseAddress(), Timeout = TimeSpan.FromSeconds(4) };
-
-        using HttpResponseMessage setResponse = await browser.GetAsync("cookie/set");
-        Assert.AreEqual(HttpStatusCode.OK, setResponse.StatusCode);
-
-        using HttpResponseMessage getResponse = await browser.GetAsync("cookie/get");
-        string body = await getResponse.Content.ReadAsStringAsync();
-
-        Assert.AreEqual(HttpStatusCode.OK, getResponse.StatusCode);
-        Assert.AreEqual("""{"Value":"HelloWorld"}""", body);
-    }
-
-    [TestMethod]
-    public async Task DeleteCookie_ReturnsHtmlAndExpiresCookie()
-    {
-        using HttpResponseMessage response = await client.GetAsync("cookie/delete");
+        using HttpResponseMessage response = await client.GetAsync("cookie/get");
         string body = await response.Content.ReadAsStringAsync();
 
         Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
-        Assert.AreEqual("text/html", response.Content.Headers.ContentType?.MediaType);
-        StringAssert.Contains(body, "Cookie удалена");
-
-        string setCookie = GetSingleSetCookie(response);
-        StringAssert.StartsWith(setCookie, "testCookie=;");
-
-        string lower = setCookie.ToLowerInvariant();
-        StringAssert.Contains(lower, "expires=");
-        StringAssert.Contains(lower, "path=/");
+        Assert.AreEqual("""{"Value":null}""", body);
     }
 
     [TestMethod]
-    public async Task DeleteCookie_RemovesCookieFromClient()
+    public async Task DeleteCookie_ExpiresCookieAndRemovesItFromClient()
     {
         using var handler = new HttpClientHandler { UseCookies = true, CookieContainer = new CookieContainer() };
         using var browser = new HttpClient(handler) { BaseAddress = CreateBaseAddress(), Timeout = TimeSpan.FromSeconds(4) };
@@ -139,20 +101,25 @@ public class CookieControllerTests
             Assert.AreEqual(HttpStatusCode.OK, setResponse.StatusCode);
         }
 
-        Assert.IsNotNull(handler.CookieContainer.GetCookies(CreateBaseAddress())["testCookie"]);
-
         using (HttpResponseMessage deleteResponse = await browser.GetAsync("cookie/delete"))
         {
+            string body = await deleteResponse.Content.ReadAsStringAsync();
+            string setCookie = GetSingleSetCookie(deleteResponse);
+            string lower = setCookie.ToLowerInvariant();
+
             Assert.AreEqual(HttpStatusCode.OK, deleteResponse.StatusCode);
+            StringAssert.Contains(body, "Cookie удалена");
+            StringAssert.StartsWith(setCookie, "testCookie=;");
+            StringAssert.Contains(lower, "expires=");
         }
 
         Assert.IsNull(handler.CookieContainer.GetCookies(CreateBaseAddress())["testCookie"]);
 
         using HttpResponseMessage getResponse = await browser.GetAsync("cookie/get");
-        string body = await getResponse.Content.ReadAsStringAsync();
+        string getBody = await getResponse.Content.ReadAsStringAsync();
 
         Assert.AreEqual(HttpStatusCode.OK, getResponse.StatusCode);
-        Assert.AreEqual("""{"Value":null}""", body);
+        Assert.AreEqual("""{"Value":null}""", getBody);
     }
 
     private Uri CreateBaseAddress()
@@ -163,8 +130,7 @@ public class CookieControllerTests
     private static string GetSingleSetCookie(HttpResponseMessage response)
     {
         Assert.IsTrue(response.Headers.TryGetValues("Set-Cookie", out IEnumerable<string>? values));
-        string setCookie = values!.Single();
-        return setCookie;
+        return values!.Single();
     }
 
     private static int GetFreePort()

@@ -12,8 +12,12 @@ namespace MyHttpServer.Services.Authentication
     {
         private readonly ConcurrentDictionary<string, SessionInfo> _sessions = new ConcurrentDictionary<string, SessionInfo>();
 
-        private static readonly TimeSpan SessionLifetime = TimeSpan.FromMinutes(30);
+        private readonly TimeSpan SessionLifetime;
 
+        public UserSessionService(TimeSpan? SessionLifetime = null)
+        {
+            this.SessionLifetime = SessionLifetime ?? TimeSpan.FromMinutes(30);
+        }
 
         public string CreateSession(int userId)
         {
