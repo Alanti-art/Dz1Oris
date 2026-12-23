@@ -11,7 +11,7 @@ namespace MyHttpServer.frameworks.HttpResponses
     public class JsonResult : IHttpResponseTypeResult
     {
         private readonly object _data;
-        private readonly object _statusCode;
+        private readonly int _statusCode;
         public JsonResult(object data, int statusCode = 200)
         {
             _data = data;
@@ -21,6 +21,7 @@ namespace MyHttpServer.frameworks.HttpResponses
         {
             var json = JsonSerializer.Serialize(_data);
             context.Response.ContentType = "application/json";
+            context.Response.StatusCode = _statusCode;
             byte[] buffer = Encoding.UTF8.GetBytes(json);
 
             return buffer;

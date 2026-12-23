@@ -26,7 +26,7 @@ namespace MyHttpServer.Controlers
                 Expires = DateTime.UtcNow.AddMinutes(30)
             };
 
-            Context.Response.SetCookie(cookie);
+            SetCookie(cookie);
 
             return Html("<html lang=\"ru\"><meta charset=\"utf-8\"><h1>Cookie установлена</h1>");
         }
@@ -54,7 +54,7 @@ namespace MyHttpServer.Controlers
                 Expires = DateTime.UtcNow.AddDays(-1)
             };
 
-            Context.Response.SetCookie(cookie);
+            SetCookie(cookie);
 
             return Html("<html lang=\"ru\"><meta charset=\"utf-8\"><h1>Cookie удалена</h1>");
         }

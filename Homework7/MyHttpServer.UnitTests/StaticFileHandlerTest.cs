@@ -71,7 +71,7 @@ namespace MyHttpServer.UnitTests
         {
             using HttpResponseMessage response = await client.GetAsync("noextension");
 
-            Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
+            Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode);
         }
 
         private static int GetFreePort()

@@ -46,7 +46,7 @@ namespace CustomHttpServer.Controllers
                 Expires = DateTime.UtcNow.AddMinutes(30)
             };
 
-            Context.Response.SetCookie(cookie);
+            SetCookie(cookie);
 
             return Json(new
             {
@@ -127,7 +127,7 @@ namespace CustomHttpServer.Controllers
                 Expires = DateTime.UtcNow.AddDays(-1)
             };
 
-            Context.Response.SetCookie(cookie);
+            SetCookie(cookie);
 
             return Json(new
             {

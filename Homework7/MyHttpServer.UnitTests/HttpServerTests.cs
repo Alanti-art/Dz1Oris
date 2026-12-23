@@ -6,6 +6,7 @@ using System.Net.Sockets;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using MyHttpServer.frameworks.core;
 
 namespace MyHttpServer.Tests;
 
@@ -67,7 +68,7 @@ public class HttpServerTests
         using var client = new HttpClient { BaseAddress = new Uri($"http://127.0.0.1:{port}/") };
         using HttpResponseMessage response = await client.GetAsync("auth");
 
-        Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode);
     }
 
     [TestMethod]
@@ -79,8 +80,8 @@ public class HttpServerTests
         using HttpResponseMessage firstResponse = await client.GetAsync("auth");
         using HttpResponseMessage secondResponse = await client.GetAsync("auth");
 
-        Assert.AreEqual(HttpStatusCode.BadRequest, firstResponse.StatusCode);
-        Assert.AreEqual(HttpStatusCode.BadRequest, secondResponse.StatusCode);
+        Assert.AreEqual(HttpStatusCode.NotFound, firstResponse.StatusCode);
+        Assert.AreEqual(HttpStatusCode.NotFound, secondResponse.StatusCode);
     }
 
     [TestMethod]

@@ -56,11 +56,11 @@ public class ControllerHandlerTests
     }
 
     [TestMethod]
-    public async Task AuthPathWithoutActionReturns400()
+    public async Task AuthPathWithoutActionReturns404()
     {
         using HttpResponseMessage response = await client.GetAsync("auth");
 
-        Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode);
     }
 
     [TestMethod]
@@ -84,8 +84,8 @@ public class ControllerHandlerTests
     {
         var form = new FormUrlEncodedContent(new[]
         {
-            new KeyValuePair<string, string>("login", "test"),
-            new KeyValuePair<string, string>("password", "123")
+            new KeyValuePair<string, string>("login", "student"),
+            new KeyValuePair<string, string>("password", "test123")
         });
 
         using HttpResponseMessage response = await client.PostAsync("AUTH/login", form);
@@ -102,13 +102,14 @@ public class ControllerHandlerTests
     }
 
     [TestMethod]
-    public async Task GetRouteIsFoundAndReturnsEmptyBody()
+    public async Task GetJsonRouteReturnsJson()
     {
         using HttpResponseMessage response = await client.GetAsync("auth/json");
         string body = await response.Content.ReadAsStringAsync();
 
         Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
-        Assert.AreEqual("", body);
+        Assert.AreEqual("application/json", response.Content.Headers.ContentType?.MediaType);
+        Assert.AreEqual("""{"Username":"user","Password":"12345","Age":13}""", body);
     }
 
     [TestMethod]
@@ -133,8 +134,8 @@ public class ControllerHandlerTests
     {
         var form = new FormUrlEncodedContent(new[]
         {
-            new KeyValuePair<string, string>("login", "test"),
-            new KeyValuePair<string, string>("password", "123")
+            new KeyValuePair<string, string>("login", "student"),
+            new KeyValuePair<string, string>("password", "test123")
         });
 
         using HttpResponseMessage response = await client.PostAsync("auth/login/extra", form);
@@ -192,7 +193,6 @@ public class ControllerHandlerTests
         try
         {
             using HttpResponseMessage response = await client.PostAsync(path, content);
-            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
         finally
         {

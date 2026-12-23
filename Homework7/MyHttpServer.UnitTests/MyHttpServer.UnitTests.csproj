@@ -14,7 +14,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\MyHttpServer\MiniHttpServer.csproj" />
+    <ProjectReference Include="..\MyHttpServer\MyHttpServer.csproj" />
+    <ProjectReference Include="..\MiniHttpServer.ORM\MiniHttpServer.ORM.csproj" />
   </ItemGroup>
 
   <ItemGroup>
