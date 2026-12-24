@@ -1,4 +1,5 @@
 ﻿using MiniHttpServer.HtmlTemplating;
+using MiniHttpServer.Models;
 namespace MiniHttpServer.HtmlTemplating.UnitTests
 {
     [TestClass]
@@ -11,7 +12,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
         //                      "<p>группа: ${group}</p>" +
         //                      "<p>возраст: ${age}</p>" +
         //                      "<p>пол: ${sex}</p>";
-        //    var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+        //    var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
         //    string expectString = "<p>Имя: Sanya</p>" +
         //        "<p>группа: 11-541</p>" +
         //        "<p>возраст: 20</p>" +
@@ -31,7 +32,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
         //                    "<p>группа: ${group}</p>" +
         //                    "<p>возраст: ${age}</p>" +
         //                    "<p>пол: ${sex}</p>";
-        //    var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+        //    var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
         //    string expectString = "<p>Имя: Sanya</p>" +
         //        "<p>группа: 11-541</p>" +
         //        "<p>возраст: 20</p>" +
@@ -50,7 +51,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "<p>группа: ${group}</p>" +
                               "<p>возраст: ${age}</p>" +
                               "<p>пол: ${sex}</p>";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Имя: Sanya</p>" +
                 "<p>группа: 11-541</p>" +
                 "<p>возраст: 20</p>" +
@@ -73,7 +74,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                     "<p>Страна производства: ${madein.Name}</p>" +
                     "<p>Город: ${madein.City}</p>";
 
-            Bag bag = new MiniHttpServer.HtmlTemplating.Bag("Дорожная сумка", 100, new Size(55, 40, 30), new Color("black"), new Madein(15, "Russia", "Ivanovo"));
+            Bag bag = new MiniHttpServer.Models.Bag("Дорожная сумка", 100, new Size(55, 40, 30), new Color("black"), new Madein(15, "Russia", "Ivanovo"));
 
             string expectString =
                        "<p>Размеры: 55, 40, 30</p>" +
@@ -95,7 +96,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
         public void RenderVarsUnitTest3()
         {
             string template = "$foreach (tag in tags)\n[${tag}]$endforeach";
-            Bag bag = new MiniHttpServer.HtmlTemplating.Bag("Рюкзак", 100, new Size(55, 40, 30), new Color("black"), new Madein(15, "Russia", "Ivanovo"));
+            Bag bag = new MiniHttpServer.Models.Bag("Рюкзак", 100, new Size(55, 40, 30), new Color("black"), new Madein(15, "Russia", "Ivanovo"));
             bag.Tags = new List<string> { "яблоко", "груша" };
 
             var serv = new HtmlTemplateRenderer();
@@ -112,7 +113,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                 "<p>Имя: ${Name}</p>" +
                 "<p>Имя: ${NAME}</p>";
 
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Имя: Sanya</p>" +
                 "<p>Имя: Sanya</p>" +
                 "<p>Имя: Sanya</p>";
@@ -133,7 +134,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                              "<p>пол: ${sex}</p>" +
                              "<p>как дела: ${business}</p>" +
                              "<p>как мама: ${good}</p>";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Имя: Sanya</p>" +
                 "<p>группа: 11-541</p>" +
                 "<p>возраст: 20</p>" +
@@ -155,7 +156,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "<p>группа: ${group}</p>" +
                               "<p>возраст: ${age}</p>" +
                               "<p>пол: ${sex}</p>";
-            var user = new MiniHttpServer.HtmlTemplating.User(null, "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User(null, "11-541", 20, true);
             string expectString = "<p>Имя: </p>" +
                 "<p>группа: 11-541</p>" +
                 "<p>возраст: 20</p>" +
@@ -174,7 +175,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "<p>группа: ${aaaaaaaaa}</p>" +
                               "<p>возраст: ${aaaaaaaaa}</p>" +
                               "<p>пол: ${aaaaaaaaa}</p>";
-            var user = new MiniHttpServer.HtmlTemplating.User(null, "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User(null, "11-541", 20, true);
             string expectString = "<p>Имя: ${aaaaaaaaa}</p>" +
                               "<p>группа: ${aaaaaaaaa}</p>" +
                               "<p>возраст: ${aaaaaaaaa}</p>" +
@@ -196,7 +197,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Попей лучше сок</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Пиво можно</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -214,7 +215,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Не, Саня, покей лучше сок</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 17, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 17, true);
             string expectString = "<p>Не, Саня, покей лучше сок</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -232,7 +233,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>А тебе нет</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Тебе налеваем</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -250,7 +251,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>А тебе нет</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>А тебе нет</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -268,7 +269,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Саня, ты не женщина?( </p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Саня, ты женщина???</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -286,7 +287,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Нет</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Да</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -304,7 +305,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Нет</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Нет</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -322,7 +323,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Нет</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Да</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -340,7 +341,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Нет</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Нет</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -358,7 +359,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Нет</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Да</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -376,7 +377,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Нет</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Нет</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -394,7 +395,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Нет</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Да</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -412,7 +413,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Нет</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Нет</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -430,7 +431,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Нет</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Да</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -448,7 +449,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Нет</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Нет</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -466,7 +467,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Нет</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Да</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -484,7 +485,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Нет</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Нет</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -502,7 +503,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Нет</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
 
             var serv = new HtmlTemplateRenderer();
 
@@ -517,7 +518,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Нет</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Нет</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -535,7 +536,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Нет</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
 
             var serv = new HtmlTemplateRenderer();
 
@@ -550,7 +551,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Нет</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Да</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -568,7 +569,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Нет</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Нет</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -586,7 +587,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Нет</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Да</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -604,7 +605,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Нет</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Нет</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -622,7 +623,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Нет</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Да</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -640,7 +641,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Нет</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Да</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -658,7 +659,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Нет</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Нет</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -676,7 +677,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Нет</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Да</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -698,7 +699,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Малявка</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Привет, Саня</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -720,7 +721,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Малявка</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 20, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 20, true);
             string expectString = "<p>Привет, незнакомец</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -742,7 +743,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Малявка</p>" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 17, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 17, true);
             string expectString = "<p>Малявка</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -764,7 +765,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "<p>Ребенок</p>" +
                               "$endif" +
                               "$endif";
-            var user = new MiniHttpServer.HtmlTemplating.User("Sanya", "11-541", 16, true);
+            var user = new MiniHttpServer.Models.User("Sanya", "11-541", 16, true);
             string expectString = "<p>Подросток</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -782,7 +783,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Узкая</p>" +
                               "$endif";
-            Bag bag = new MiniHttpServer.HtmlTemplating.Bag("Дорожная сумка", 100, new Size(55, 40, 30), new Color("black"), new Madein(15, "Russia", "Ivanovo"));
+            Bag bag = new MiniHttpServer.Models.Bag("Дорожная сумка", 100, new Size(55, 40, 30), new Color("black"), new Madein(15, "Russia", "Ivanovo"));
             string expectString = "<p>Широкая</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -800,7 +801,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Узкая</p>" +
                               "$endif";
-            Bag bag = new MiniHttpServer.HtmlTemplating.Bag("Дорожная сумка", 100, new Size(55, 40, 30), new Color("black"), new Madein(15, "Russia", "Ivanovo"));
+            Bag bag = new MiniHttpServer.Models.Bag("Дорожная сумка", 100, new Size(55, 40, 30), new Color("black"), new Madein(15, "Russia", "Ivanovo"));
             string expectString = "<p>Узкая</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -818,7 +819,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Не из Иваново</p>" +
                               "$endif";
-            Bag bag = new MiniHttpServer.HtmlTemplating.Bag("Дорожная сумка", 100, new Size(55, 40, 30), new Color("black"), new Madein(15, "Russia", "Ivanovo"));
+            Bag bag = new MiniHttpServer.Models.Bag("Дорожная сумка", 100, new Size(55, 40, 30), new Color("black"), new Madein(15, "Russia", "Ivanovo"));
             string expectString = "<p>Из Иваново</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -836,7 +837,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Нет</p>" +
                               "$endif";
-            Bag bag = new MiniHttpServer.HtmlTemplating.Bag("Дорожная сумка", 100, new Size(55, 40, 30), new Color("black"), new Madein(15, "Russia", "Ivanovo"));
+            Bag bag = new MiniHttpServer.Models.Bag("Дорожная сумка", 100, new Size(55, 40, 30), new Color("black"), new Madein(15, "Russia", "Ivanovo"));
             string expectString = "<p>Да</p>";
 
             var serv = new HtmlTemplateRenderer();
@@ -855,7 +856,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$endforeach" +
                               "</ul>" +
                               "<p>Конец</p>";
-            Bag bag = new MiniHttpServer.HtmlTemplating.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
+            Bag bag = new MiniHttpServer.Models.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
             bag.Tags = new List<string> { "город", "учеба" };
             string expectString = "<h3>Теги</h3><ul><li>город</li><li>учеба</li></ul><p>Конец</p>";
 
@@ -874,8 +875,8 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "<li>${bag.name}: ${bag.price}, ${bag.size.Width}x${bag.size.Height}, ${bag.madein.City}</li>" +
                               "$endforeach" +
                               "</ul>";
-            Bag bag1 = new MiniHttpServer.HtmlTemplating.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
-            Bag bag2 = new MiniHttpServer.HtmlTemplating.Bag("Клатч", 900, new Size(20, 10, 5), new Color("Красный"), new Madein(77, "Элита", "Москва"));
+            Bag bag1 = new MiniHttpServer.Models.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
+            Bag bag2 = new MiniHttpServer.Models.Bag("Клатч", 900, new Size(20, 10, 5), new Color("Красный"), new Madein(77, "Элита", "Москва"));
             var category = new Category { Name = "Все", Bags = new List<Bag> { bag1, bag2 } };
             string expectString = "<ul><li>Рюкзак: 300, 30x45, Тверь</li><li>Клатч: 900, 20x10, Москва</li></ul>";
 
@@ -912,7 +913,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "<li>${name}: ${tag}</li>" +
                               "$endforeach" +
                               "</ul>";
-            Bag bag = new MiniHttpServer.HtmlTemplating.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
+            Bag bag = new MiniHttpServer.Models.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
             bag.Tags = new List<string> { "город", "учеба" };
             string expectString = "<ul><li>Рюкзак: город</li><li>Рюкзак: учеба</li></ul>";
 
@@ -931,8 +932,8 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "<li>${bag.wrong}</li>" +
                               "$endforeach" +
                               "</ul>";
-            Bag bag1 = new MiniHttpServer.HtmlTemplating.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
-            Bag bag2 = new MiniHttpServer.HtmlTemplating.Bag("Клатч", 900, new Size(20, 10, 5), new Color("Красный"), new Madein(77, "Элита", "Москва"));
+            Bag bag1 = new MiniHttpServer.Models.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
+            Bag bag2 = new MiniHttpServer.Models.Bag("Клатч", 900, new Size(20, 10, 5), new Color("Красный"), new Madein(77, "Элита", "Москва"));
             var category = new Category { Name = "Все", Bags = new List<Bag> { bag1, bag2 } };
             string expectString = "<ul><li>${bag.wrong}</li><li>${bag.wrong}</li></ul>";
 
@@ -957,8 +958,8 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "</li>" +
                               "$endforeach" +
                               "</ul>";
-            Bag bag1 = new MiniHttpServer.HtmlTemplating.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
-            Bag bag2 = new MiniHttpServer.HtmlTemplating.Bag("Клатч", 900, new Size(20, 10, 5), new Color("Красный"), new Madein(77, "Элита", "Москва"));
+            Bag bag1 = new MiniHttpServer.Models.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
+            Bag bag2 = new MiniHttpServer.Models.Bag("Клатч", 900, new Size(20, 10, 5), new Color("Красный"), new Madein(77, "Элита", "Москва"));
             bag1.Tags = new List<string> { "город", "учеба" };
             bag2.Tags = new List<string> { "вечер" };
             var category = new Category { Name = "Все", Bags = new List<Bag> { bag1, bag2 } };
@@ -988,8 +989,8 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "</li>" +
                               "$endforeach" +
                               "</ul>";
-            Bag bag1 = new MiniHttpServer.HtmlTemplating.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
-            Bag bag2 = new MiniHttpServer.HtmlTemplating.Bag("Клатч", 900, new Size(20, 10, 5), new Color("Красный"), new Madein(77, "Элита", "Москва"));
+            Bag bag1 = new MiniHttpServer.Models.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
+            Bag bag2 = new MiniHttpServer.Models.Bag("Клатч", 900, new Size(20, 10, 5), new Color("Красный"), new Madein(77, "Элита", "Москва"));
             bag1.Tags = new List<string> { "город" };
             var category = new Category { Name = "Все", Bags = new List<Bag> { bag1, bag2 } };
             string expectString = "<ul>" +
@@ -1018,8 +1019,8 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "</li>" +
                               "$endforeach" +
                               "</ul>";
-            Bag bag1 = new MiniHttpServer.HtmlTemplating.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
-            Bag bag2 = new MiniHttpServer.HtmlTemplating.Bag("Клатч", 900, new Size(20, 10, 5), new Color("Красный"), new Madein(77, "Элита", "Москва"));
+            Bag bag1 = new MiniHttpServer.Models.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
+            Bag bag2 = new MiniHttpServer.Models.Bag("Клатч", 900, new Size(20, 10, 5), new Color("Красный"), new Madein(77, "Элита", "Москва"));
             bag1.Tags = new List<string> { "город", "учеба" };
             bag2.Tags = new List<string> { "вечер" };
             var category = new Category { Name = "Все", Bags = new List<Bag> { bag1, bag2 } };
@@ -1049,8 +1050,8 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "</li>" +
                               "$endforeach" +
                               "</ul>";
-            Bag bag1 = new MiniHttpServer.HtmlTemplating.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
-            Bag bag2 = new MiniHttpServer.HtmlTemplating.Bag("Клатч", 900, new Size(20, 10, 5), new Color("Красный"), new Madein(77, "Элита", "Москва"));
+            Bag bag1 = new MiniHttpServer.Models.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
+            Bag bag2 = new MiniHttpServer.Models.Bag("Клатч", 900, new Size(20, 10, 5), new Color("Красный"), new Madein(77, "Элита", "Москва"));
             bag1.Tags = new List<string> { "город", "учеба" };
             bag2.Tags = new List<string> { "вечер" };
             var category = new Category { Name = "Все", Bags = new List<Bag> { bag1, bag2 } };
@@ -1079,7 +1080,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "<li>${tag}</li>" +
                               "$endforeach" +
                               "</ol>";
-            Bag bag = new MiniHttpServer.HtmlTemplating.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
+            Bag bag = new MiniHttpServer.Models.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
             bag.Tags = new List<string> { "город", "учеба" };
             string expectString = "<ul><li>город</li><li>учеба</li></ul>" +
                                   "<ol><li>город</li><li>учеба</li></ol>";
@@ -1103,8 +1104,8 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$endif" +
                               "$endforeach" +
                               "</ul>";
-            Bag bag1 = new MiniHttpServer.HtmlTemplating.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
-            Bag bag2 = new MiniHttpServer.HtmlTemplating.Bag("Клатч", 900, new Size(20, 10, 5), new Color("Красный"), new Madein(77, "Элита", "Москва"));
+            Bag bag1 = new MiniHttpServer.Models.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
+            Bag bag2 = new MiniHttpServer.Models.Bag("Клатч", 900, new Size(20, 10, 5), new Color("Красный"), new Madein(77, "Элита", "Москва"));
             var category = new Category { Name = "Все", Bags = new List<Bag> { bag1, bag2 } };
             string expectString = "<ul><li>Дешево</li><li>Дорого</li></ul>";
 
@@ -1127,7 +1128,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$else\n" +
                               "<p>Нет</p>" +
                               "$endif";
-            Bag bag = new MiniHttpServer.HtmlTemplating.Bag("Рюкзак", 100, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
+            Bag bag = new MiniHttpServer.Models.Bag("Рюкзак", 100, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
             bag.Tags = new List<string> { "город", "учеба" };
             string expectString = "<ul><li>город</li><li>учеба</li></ul>";
 
@@ -1146,7 +1147,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "<li>${c}</li>" +
                               "$endforeach" +
                               "</ul>";
-            Bag bag = new MiniHttpServer.HtmlTemplating.Bag("Сумка", 100, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
+            Bag bag = new MiniHttpServer.Models.Bag("Сумка", 100, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
             string expectString = "<ul><li>С</li><li>у</li><li>м</li><li>к</li><li>а</li></ul>";
 
             var serv = new HtmlTemplateRenderer();
@@ -1164,7 +1165,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "<li>${tag}</li>" +
                               "$endforeach" +
                               "</ul>";
-            Bag bag = new MiniHttpServer.HtmlTemplating.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
+            Bag bag = new MiniHttpServer.Models.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
             bag.Tags = new List<string> { "город", "учеба" };
             string expectString = "<ul><li>город</li><li>учеба</li></ul>";
 
@@ -1183,7 +1184,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "<li>${tag}</li>" +
                               "$endforeach" +
                               "</ul>";
-            Bag bag = new MiniHttpServer.HtmlTemplating.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
+            Bag bag = new MiniHttpServer.Models.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
             bag.Tags = new List<string> { "город", "учеба" };
             string expectString = "<ul><li>город</li><li>учеба</li></ul>";
 
@@ -1204,7 +1205,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "</li>\n" +
                               "$endforeach" +
                               "</ul>";
-            Bag bag = new MiniHttpServer.HtmlTemplating.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
+            Bag bag = new MiniHttpServer.Models.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
             bag.Tags = new List<string> { "город", "учеба" };
             string expectString = "<ul><li>\nгород\n</li>\n<li>\nучеба\n</li>\n</ul>";
 
@@ -1238,7 +1239,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "<li>${x}</li>" +
                               "$endforeach" +
                               "</ul>";
-            Bag bag = new MiniHttpServer.HtmlTemplating.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
+            Bag bag = new MiniHttpServer.Models.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
 
             var serv = new HtmlTemplateRenderer();
 
@@ -1274,7 +1275,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "</li>" +
                               "$endforeach" +
                               "</ul>";
-            Bag bag1 = new MiniHttpServer.HtmlTemplating.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
+            Bag bag1 = new MiniHttpServer.Models.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
             var category = new Category { Name = "Все", Bags = new List<Bag> { bag1 } };
 
             var serv = new HtmlTemplateRenderer();
@@ -1296,7 +1297,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "</li>" +
                               "$endforeach" +
                               "</ul>";
-            Bag bag1 = new MiniHttpServer.HtmlTemplating.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
+            Bag bag1 = new MiniHttpServer.Models.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
             bag1.Tags = new List<string> { "город", "учеба" };
             var category = new Category { Name = "Все", Bags = new List<Bag> { bag1 } };
             string expectString = "<ul>" +
@@ -1318,7 +1319,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "<li>${tag}</li>" +
                               "$endforeach" +
                               "</ul>";
-            Bag bag = new MiniHttpServer.HtmlTemplating.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
+            Bag bag = new MiniHttpServer.Models.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
             bag.Tags = new List<string> { "один" };
             string expectString = "<ul><li>один</li></ul>";
 
@@ -1335,7 +1336,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
             string template = "$foreach (bag in bags)\n" +
                               "[${bag.name}]" +
                               "$endforeach";
-            Bag bag1 = new MiniHttpServer.HtmlTemplating.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
+            Bag bag1 = new MiniHttpServer.Models.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
             var category = new Category { Name = "Все", Bags = new List<Bag> { bag1, null! } };
             string expectString = "[Рюкзак][${bag.name}]";
 
@@ -1356,8 +1357,8 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$endforeach" +
                               "$endforeach" +
                               "</ul>";
-            Bag bag1 = new MiniHttpServer.HtmlTemplating.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
-            Bag bag2 = new MiniHttpServer.HtmlTemplating.Bag("Клатч", 900, new Size(20, 10, 5), new Color("Красный"), new Madein(77, "Элита", "Москва"));
+            Bag bag1 = new MiniHttpServer.Models.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
+            Bag bag2 = new MiniHttpServer.Models.Bag("Клатч", 900, new Size(20, 10, 5), new Color("Красный"), new Madein(77, "Элита", "Москва"));
             bag1.Tags = new List<string> { "город", "учеба" };
             bag2.Tags = new List<string> { "вечер" };
             var category = new Category { Name = "Все", Bags = new List<Bag> { bag1, bag2 } };
@@ -1386,7 +1387,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$endforeach" +
                               "</ol>" +
                               "$endforeach";
-            Bag bag1 = new MiniHttpServer.HtmlTemplating.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
+            Bag bag1 = new MiniHttpServer.Models.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
             bag1.Tags = new List<string> { "город", "учеба" };
             var category = new Category { Name = "Все", Bags = new List<Bag> { bag1 } };
             string expectString = "<p>Рюкзак</p>" +
@@ -1404,7 +1405,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
         public void RenderForeachUnitTest26()
         {
             string template = "$foreach (tag in tags)[${tag}]$endforeach";
-            Bag bag = new MiniHttpServer.HtmlTemplating.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
+            Bag bag = new MiniHttpServer.Models.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
             bag.Tags = new List<string> { "город", "учеба" };
             string expectString = "$foreach (tag in tags)[${tag}]$endforeach";
 
@@ -1420,7 +1421,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
         {
             string template = "$foreach (tag in tags)\n" +
                               "[${tag}]";
-            Bag bag = new MiniHttpServer.HtmlTemplating.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
+            Bag bag = new MiniHttpServer.Models.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
             bag.Tags = new List<string> { "город", "учеба" };
             string expectString = "$foreach (tag in tags)\n" +
                                   "[${tag}]";
@@ -1439,7 +1440,7 @@ namespace MiniHttpServer.HtmlTemplating.UnitTests
                               "$foreach (tag in tags)\n" +
                               "$endforeach" +
                               "</ul>";
-            Bag bag = new MiniHttpServer.HtmlTemplating.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
+            Bag bag = new MiniHttpServer.Models.Bag("Рюкзак", 300, new Size(30, 45, 15), new Color("Черный"), new Madein(101, "Рюкзакофф", "Тверь"));
             bag.Tags = new List<string> { "город", "учеба" };
             string expectString = "<ul></ul>";
 

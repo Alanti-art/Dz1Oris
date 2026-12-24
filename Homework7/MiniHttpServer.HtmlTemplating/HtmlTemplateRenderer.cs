@@ -16,7 +16,8 @@ namespace MiniHttpServer.HtmlTemplating
     {
         public string RenderFromFile(string filePath, object dataModel)
         {
-            throw new NotImplementedException();
+            string htmlTemplate = File.ReadAllText(filePath);
+            return RenderFromString(htmlTemplate, dataModel);
         }
 
         public string RenderFromString(string htmlTemplate, object dataModel)
@@ -233,7 +234,9 @@ namespace MiniHttpServer.HtmlTemplating
 
         public string RenderToFile(string inputFilePath, string outputFilePath, object dataModel)
         {
-            throw new NotImplementedException();
+            string result = RenderFromFile(inputFilePath, dataModel);
+            File.WriteAllText(outputFilePath, result);
+            return result;
         }
     }
 }

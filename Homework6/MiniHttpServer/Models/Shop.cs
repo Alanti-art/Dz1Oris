@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace MiniHttpServer.HtmlTemplating
+namespace MiniHttpServer.Models
 {
     internal class Shop
     {
