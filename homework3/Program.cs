@@ -3,7 +3,6 @@ using System.Net.Security;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using MyHttpServer.frameworks.core;
 
 
 //HttpListener  server = new HttpListener();
@@ -43,7 +42,7 @@ using MyHttpServer.frameworks.core;
 
 
 
-namespace MyHttpServer
+namespace MiniHttpServer
 {
     public class Program
     {

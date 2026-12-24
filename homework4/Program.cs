@@ -4,10 +4,10 @@ using System.Reflection.Metadata;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using MyHttpServer.frameworks.core;
+using MiniHttpServer.Framework;
 
 
-namespace MyHttpServer
+namespace MiniHttpServer
 {
     public class Program
     {
